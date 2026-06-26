@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&family=Creepster&display=swap');
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Blink UI Theme CSS
+   REQUIRED for @blinkdotnew/ui components to render correctly.
+   BlinkUIProvider adds .theme-{name} + .dark/.light to <html>,
+   activating the matching CSS variable set below.
+   ───────────────────────────────────────────────────────────────────────────── */
+@import '@blinkdotnew/ui/styles';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Full viewport chain so AppShell / Sidebar h-full + flex-1 SidebarContent work */
+  html {
+    height: 100%;
+  }
+
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body {
+    min-height: 100%;
+    min-height: 100dvh;
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    letter-spacing: var(--tracking-normal);
+  }
+}
+
+/* ── Shadow Killer Dark Theme ─────────────────────────────────────────────── */
+:root {
+  --background: 225 25% 6%;
+  --foreground: 220 15% 88%;
+  --card: 225 22% 10%;
+  --card-foreground: 220 15% 88%;
+  --popover: 225 22% 10%;
+  --popover-foreground: 220 15% 88%;
+  --primary: 348 83% 47%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 18%;
+  --secondary-foreground: 220 12% 72%;
+  --muted: 225 18% 14%;
+  --muted-foreground: 220 10% 48%;
+  --accent: 348 75% 40%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 225 15% 16%;
+  --input: 225 15% 16%;
+  --ring: 348 83% 47%;
+
+  --chart-1: 348 83% 47%;
+  --chart-2: 24 95% 53%;
+  --chart-3: 47 96% 53%;
+  --chart-4: 151 55% 35%;
+  --chart-5: 262 52% 47%;
+
+  --sidebar: 225 22% 8%;
+  --sidebar-foreground: 220 15% 88%;
+  --sidebar-primary: 348 83% 47%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 225 18% 14%;
+  --sidebar-accent-foreground: 220 12% 72%;
+  --sidebar-border: 225 15% 16%;
+  --sidebar-ring: 348 83% 47%;
+
+  --font-sans: DM Sans, sans-serif;
+  --font-serif: Lora, serif;
+  --font-mono: IBM Plex Mono, monospace;
+  --font-creepy: Creepster, cursive;
+
+  --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.15);
+  --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.15);
+  --shadow-sm: 0px 4px 8px -1px hsl(0 0% 0% / 0.25), 0px 1px 2px -2px hsl(0 0% 0% / 0.20);
+  --shadow: 0px 4px 8px -1px hsl(0 0% 0% / 0.25), 0px 1px 2px -2px hsl(0 0% 0% / 0.20);
+  --shadow-md: 0px 4px 8px -1px hsl(0 0% 0% / 0.30), 0px 2px 4px -2px hsl(0 0% 0% / 0.20);
+  --shadow-lg: 0px 4px 8px -1px hsl(0 0% 0% / 0.30), 0px 4px 6px -2px hsl(0 0% 0% / 0.25);
+  --shadow-xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.35), 0px 8px 10px -2px hsl(0 0% 0% / 0.30);
+  --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.50);
+
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+  --radius: 0.625rem;
+}
+
+/* Dark mode overrides (matches BlinkUIProvider midnight dark) */
+:root.dark,
+.theme-linear.dark,
+.theme-glass.dark,
+.theme-midnight.dark,
+.theme-minimal.dark {
+  --background: 225 25% 6%;
+  --foreground: 220 15% 88%;
+  --card: 225 22% 10%;
+  --card-foreground: 220 15% 88%;
+  --popover: 225 22% 10%;
+  --popover-foreground: 220 15% 88%;
+  --primary: 348 83% 47%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 18%;
+  --secondary-foreground: 220 12% 72%;
+  --muted: 225 18% 14%;
+  --muted-foreground: 220 10% 48%;
+  --accent: 348 75% 40%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 225 15% 16%;
+  --input: 225 15% 16%;
+  --ring: 348 83% 47%;
+
+  --chart-1: 348 83% 65%;
+  --chart-2: 24 95% 63%;
+  --chart-3: 47 96% 65%;
+  --chart-4: 151 55% 55%;
+  --chart-5: 262 52% 65%;
+
+  --sidebar: 225 22% 8%;
+  --sidebar-foreground: 220 15% 88%;
+  --sidebar-primary: 348 83% 47%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 225 18% 14%;
+  --sidebar-accent-foreground: 220 12% 72%;
+  --sidebar-border: 225 15% 16%;
+  --sidebar-ring: 348 83% 47%;
+}
+
+/* ── Custom Animations ──────────────────────────────────────────────────── */
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px hsl(348 83% 47% / 0.2), 0 0 40px hsl(348 83% 47% / 0.1); }
+  50% { box-shadow: 0 0 30px hsl(348 83% 47% / 0.4), 0 0 60px hsl(348 83% 47% / 0.2); }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
+}
+
+@keyframes bloodDrip {
+  0% { transform: scaleY(0); transform-origin: top; }
+  100% { transform: scaleY(1); transform-origin: top; }
+}
+
+@keyframes textFlicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.3; }
+  94% { opacity: 1; }
+  96% { opacity: 0.5; }
+  97% { opacity: 1; }
+}
+
+@keyframes smokeRise {
+  0% { transform: translateY(0) scale(1); opacity: 0.15; filter: blur(8px); }
+  100% { transform: translateY(-200px) scale(2.5); opacity: 0; filter: blur(20px); }
+}
+
+.animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+.animate-float-up { animation: floatUp 8s linear infinite; }
+.animate-blood-drip { animation: bloodDrip 1.5s ease-out forwards; }
+.animate-text-flicker { animation: textFlicker 4s ease-in-out infinite; }
+.animate-smoke { animation: smokeRise 6s ease-out infinite; }
+
+/* Particle container */
+.particles-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: hsl(348 83% 47% / 0.4);
+  border-radius: 50%;
+  animation: floatUp var(--duration, 8s) linear infinite;
+  left: var(--x, 50%);
+  animation-delay: var(--delay, 0s);
+}
+
+/* Glass card effect */
+.glass-card {
+  background: hsl(225 22% 10% / 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid hsl(225 15% 20% / 0.5);
+}
+
+/* Blood line accent */
+.blood-line {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(348 83% 47% / 0.6) 20%,
+    hsl(348 83% 47% / 1) 50%,
+    hsl(348 83% 47% / 0.6) 80%,
+    transparent 100%
+  );
+}
+
+/* Gradient text */
+.text-gradient-killer {
+  background: linear-gradient(135deg, hsl(348 83% 55%), hsl(348 90% 40%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: hsl(225 25% 6%); }
+::-webkit-scrollbar-thumb { background: hsl(225 15% 20%); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(348 83% 47% / 0.5); }
